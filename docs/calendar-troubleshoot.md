@@ -1,16 +1,16 @@
-# 恋爱脑清醒日历：出问题对照表
+# 恋爱脑清醒日历：出问题对照表 / What to do when something goes wrong
 
-| 情况 | 你会看到什么 | 怎么办 |
+| 情况 / Situation | 你会看到什么 / What you see | 怎么办 / What to do |
 |---|---|---|
-| `.env` 里没有 `PRIVATE_KEY` | preflight 停住，提示 key missing | 自己在本机填测试私钥；不要发给 AI 或贴到聊天 |
-| Sepolia / Lasna 余额不够 | preflight 算完 need 后 Fail，**未广播** | 领 Sepolia ETH。换 lREACT：向 Sepolia faucet `0x9b9BB25f1A81078C544C829c5EB7822d747Cf434` 转 ETH（1 ETH → 100 lREACT，单笔不要超过 5 ETH），或用 [ReacDEFI 测试网水龙头](https://reacdefi.app/markets#testnet-faucet) |
-| 误把 D5 / Camp / Signal 地址当日历 | 脚本 Fail：points at official/D5 或 matches another lab | 只用新的 `CALENDAR_*` 地址 |
-| 还没 bind 就 pledge | DemoPledge 提示 reactive not bound | 先跑 `-Stage bind`（Sepolia bindReactive + Lasna setRecipient） |
-| 日记出现在链上？ | 不会 | 合约没有日记字段；正文只在 `localStorage` |
-| 窗口还没到就想看到释放 | `isReleased` 仍是 false；verify 没有 `ThreadReleased` | 等 `CALENDAR_WINDOW`（录 demo 建议 300 秒）。网页演示可点「⏩ 时间快进」 |
-| 窗口过了仍未释放 | Lasna `subscribedCron` 为 false，或 `debt > 0`，或 `pendingCount` 为 0 | 确认已 pledge；查 Reactive 余额与 debt；给合约转 lREACT 或 `coverDebt()` |
-| 回调 out of gas | 极少：`markReleased` 是暖写入，通常远低于 ~155800 | 仍失败则查 Proxy debt；给日历合约补 Sepolia ETH |
-| Cron 一直空转扣费 | 有待办时才订 Cron；队列空会退订 Cron | 正常。紧急可 `-Stage` 对应的 `StopCalendar` forge 脚本 |
-| MetaMask 不在 Sepolia | 网页提示切链 | 允许切换到 chainId 11155111 |
-| 想重新部署 | 旧 `CALENDAR_ADDR` 已占用 | `-Stage prepareRerun` 清地址行并归档 broadcast（不碰 cache） |
-| AI 会不会读我的日记？ | 不会 | 运行时无 AI；神谕是本地文案库 |
+| `.env` 里没有 `PRIVATE_KEY`。`.env` has no `PRIVATE_KEY`. | preflight 停住，提示 key missing。preflight stops and says the key is missing. | 自己在本机填测试私钥；不要发给 AI 或贴到聊天。Fill a test key on your own machine. Do not send it to an AI or paste it into chat. |
+| Sepolia / Lasna 余额不够。Sepolia / Lasna balance is short. | preflight 算完 need 后 Fail，**未广播**。preflight fails after computing the need and **does not broadcast**. | 领 Sepolia ETH。换 lREACT：向 Sepolia faucet `0x9b9BB25f1A81078C544C829c5EB7822d747Cf434` 转 ETH（1 ETH → 100 lREACT，单笔不要超过 5 ETH），或用 [ReacDEFI 测试网水龙头](https://reacdefi.app/markets#testnet-faucet)。Get Sepolia ETH. For lREACT, send ETH to the Sepolia faucet `0x9b9BB25f1A81078C544C829c5EB7822d747Cf434` (1 ETH → 100 lREACT; do not send more than 5 ETH in one transfer), or use the [ReacDEFI testnet faucet](https://reacdefi.app/markets#testnet-faucet). |
+| 误把 D5 / Camp / Signal 地址当日历。A D5 / Camp / Signal address was used as the calendar. | 脚本 Fail：points at official/D5 或 matches another lab。The script fails: it points at an official/D5 address, or it matches another lab. | 只用新的 `CALENDAR_*` 地址。Use only a fresh `CALENDAR_*` address. |
+| 还没 bind 就 pledge。Pledge before bind. | DemoPledge 提示 reactive not bound。DemoPledge says the reactive contract is not bound. | 先跑 `-Stage bind`（Sepolia `bindReactive` + Lasna `setRecipient`）。Run `-Stage bind` first (Sepolia `bindReactive` plus Lasna `setRecipient`). |
+| 日记出现在链上？Did the diary land on-chain? | 不会。It does not. | 合约没有日记字段；正文只在 `localStorage`。The contract has no diary field. The text stays in `localStorage`. |
+| 窗口还没到就想看到释放。You want a release before the window. | `isReleased` 仍是 false；verify 没有 `ThreadReleased`。`isReleased` is still false, and verify shows no `ThreadReleased`. | 等 `CALENDAR_WINDOW`（录 demo 建议 300 秒）。网页演示可点「⏩ 时间快进」。Wait `CALENDAR_WINDOW` (300 seconds is the demo-recording suggestion). In the page demo, tap “⏩ time skip.” |
+| 窗口过了仍未释放。The window passed and it still did not release. | Lasna `subscribedCron` 为 false，或 `debt > 0`，或 `pendingCount` 为 0。Lasna `subscribedCron` is false, or `debt > 0`, or `pendingCount` is 0. | 确认已 pledge；查 Reactive 余额与 debt；给合约转 lREACT 或 `coverDebt()`。Confirm a pledge happened. Check the reactive balance and debt. Send lREACT to the contract or call `coverDebt()`. |
+| 回调 out of gas。Callback out of gas. | 极少：`markReleased` 是暖写入，通常远低于 ~155800。Rare: `markReleased` is a warm write and is usually far under ~155800. | 仍失败则查 Proxy debt；给日历合约补 Sepolia ETH。If it still fails, check proxy debt and send more Sepolia ETH to the calendar. |
+| Cron 一直空转扣费。Cron keeps ticking and charging while idle. | 有待办时才订 Cron；队列空会退订 Cron。Cron is subscribed only while work is pending, and an empty queue unsubscribes. | 正常。紧急可调用 `StopCalendar`（`DeployCalendar.s.sol` 里的 forge 脚本）。This is expected. In an emergency, run the `StopCalendar` forge script in `DeployCalendar.s.sol`. |
+| MetaMask 不在 Sepolia。MetaMask is not on Sepolia. | 网页提示切链。The page asks you to switch networks. | 允许切换到 chainId 11155111。Allow the switch to chainId 11155111. |
+| 想重新部署。You want to deploy again. | 旧 `CALENDAR_ADDR` 已占用。The old `CALENDAR_ADDR` is already set. | `-Stage prepareRerun` 清地址行并归档 broadcast（不碰 cache）。`-Stage prepareRerun` clears the address lines and archives broadcast (it does not touch cache). |
+| AI 会不会读我的日记？Will an AI read my diary? | 不会。No. | 运行时无 AI；神谕是本地文案库。There is no AI at runtime. The oracle is a local bank of lines. |
