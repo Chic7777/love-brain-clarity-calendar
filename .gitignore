@@ -1,0 +1,32 @@
+# Secrets. Never commit a filled env file, a key, or a seed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# Foundry build artifacts
+cache/
+out/
+broadcast/
+/starter/cache/
+/starter/out/
+/starter/broadcast/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs
+*.log
+npm-debug.log*

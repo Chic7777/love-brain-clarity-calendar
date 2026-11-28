@@ -1,0 +1,33 @@
+$ forge test --match-path test/CalendarPath.t.sol --evm-version cancun -vv
+$ date -u
+Sat Nov 28 06:12:49 AM UTC 2026
+
+No files changed, compilation skipped
+
+Ran 15 tests for test/CalendarPath.t.sol:CalendarPathTest
+[PASS] test_createGas_staysWithinDeployBudget() (gas: 3139652)
+Logs:
+  calendar create: 1299675
+  reactive create: 1835667
+
+[PASS] test_cronCap_boundsWorkPerTick() (gas: 2092195)
+[PASS] test_emptyLinkOpensThread() (gas: 192744)
+[PASS] test_linkAndTouchClearsPledgedOnMergedThread() (gas: 978875)
+[PASS] test_linkNetworkMerge_isOneThread() (gas: 1122520)
+[PASS] test_markReleased_oneSlotAndUnderStipend() (gas: 599015)
+Logs:
+  sstore probe: 48277
+  markReleased gas: 39252
+
+[PASS] test_mergeEmitsAndReactiveFollowsInto() (gas: 785311)
+[PASS] test_noReleaseBeforeWindow() (gas: 623639)
+[PASS] test_onlyProxyAndBoundReactiveCanRelease() (gas: 556204)
+[PASS] test_openTouchPledge_andReleaseAfterWindow() (gas: 1168258)
+[PASS] test_reactOnlySystem_andWrongTopicIgnored() (gas: 249057)
+[PASS] test_refuseOfficialAndD5Addresses() (gas: 1582052)
+[PASS] test_touchClearsPledge_requiresRePledge() (gas: 1716015)
+[PASS] test_touchReleasedReturnsToNotLetGo() (gas: 1133269)
+[PASS] test_windowUsesEventTimestampNotBlockCount() (gas: 943681)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 2.28ms (4.10ms CPU time)
+
+Ran 1 test suite in 4.77ms (2.28ms CPU time): 15 tests passed, 0 failed, 0 skipped (15 total tests)
