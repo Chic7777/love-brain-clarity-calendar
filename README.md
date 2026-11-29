@@ -136,9 +136,9 @@ The Forge script is `starter/script/DeployCalendar.s.sol` (`DeployCalendar`, `De
 
 ## 运行 / Run
 
-网页是静态文件，双击或用浏览器打开 `app/index.html` 即可（`file://`）。不需要本地服务器，也不使用 `fetch` 加载本目录资源。ethers 的 CDN 失败时，演示模式仍然可用。
+网页是静态文件，双击或用浏览器打开 `app/index.html` 即可（`file://`）。不需要本地服务器，也不使用 `fetch` 加载本目录资源。ethers 从仓库里的本地副本 `app/vendor/ethers.umd.min.js` 加载（ethers 6.13.4 UMD），不再走 jsDelivr；这份脚本加载失败时，演示模式仍然可用。
 
-The page is a static file. Open `app/index.html` in a browser (`file://`). No local server is required, and local assets are not loaded with `fetch`. If the ethers CDN fails, demo mode still works.
+The page is a static file. Open `app/index.html` in a browser (`file://`). No local server is required, and local assets are not loaded with `fetch`. ethers loads from the vendored copy at `app/vendor/ethers.umd.min.js` (ethers 6.13.4 UMD), not from jsDelivr. If that script fails to load, demo mode still works.
 
 1. 打开页面，跳过或看完开场。
 2. 右上角可切换中文 / English。

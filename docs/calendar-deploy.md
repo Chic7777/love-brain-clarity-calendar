@@ -76,9 +76,9 @@ powershell -ExecutionPolicy Bypass -File .\script\verify-calendar.ps1
 
 The page already points at the deployed Sepolia calendar: `calendarAddress` in `app/config.js` is `0x1aC6500DE229D169F4832BbE24Efdc5b1c720A46`. Copy a new `CALENDAR_ADDR` in only if you deploy again.
 
-网页可直接双击 `app/index.html`（`file://`）预览：页面默认是演示模式，会显示「演示中」徽章；也可「填入示例数据」，写日记层会打开。演示模式里有不显眼的「⏩ 时间快进」，把已承诺的团当作窗口到期变平静（录屏不必真等 300 秒）。不依赖 `fetch`，ethers CDN 失败也不影响演示。手机宽度优先；电脑上会居中成约 430px 卡片。
+网页可直接双击 `app/index.html`（`file://`）预览：页面默认是演示模式，会显示「演示中」徽章；也可「填入示例数据」，写日记层会打开。演示模式里有不显眼的「⏩ 时间快进」，把已承诺的团当作窗口到期变平静（录屏不必真等 300 秒）。不依赖 `fetch`。ethers 从本地 `app/vendor/ethers.umd.min.js` 加载，这份脚本失败也不影响演示。手机宽度优先；电脑上会居中成约 430px 卡片。
 
-Open `app/index.html` directly (`file://`) to preview. The page starts in demo mode and shows the “demo” badge; “fill sample data” opens the writing layer. Demo mode has a quiet “⏩ time skip” that treats an already pledged thread as if the window expired (a recording does not have to wait the real 300 seconds). Local files are not loaded with `fetch`, and a failed ethers CDN does not block the demo. The layout is phone-first; on a desktop it centers as a card about 430px wide.
+Open `app/index.html` directly (`file://`) to preview. The page starts in demo mode and shows the “demo” badge; “fill sample data” opens the writing layer. Demo mode has a quiet “⏩ time skip” that treats an already pledged thread as if the window expired (a recording does not have to wait the real 300 seconds). Local files are not loaded with `fetch`. ethers loads from the local file `app/vendor/ethers.umd.min.js`, and a failed load of that script does not block the demo. The layout is phone-first; on a desktop it centers as a card about 430px wide.
 
 ## 链上在记什么 / What the chain records
 
